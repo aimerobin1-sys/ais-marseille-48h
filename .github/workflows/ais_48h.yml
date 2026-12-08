@@ -40,8 +40,8 @@ jobs:
           path: data_marseille_*.csv
           retention-days: 30
 
-      - name: Relance du bloc suivant (si < 2)
-        if: ${{ fromJSON(github.event.inputs.run_number || '1') < 2 }}
+      - name: Relance du bloc suivant (si < 11)
+        if: ${{ fromJSON(github.event.inputs.run_number || '1') < 11 }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
